@@ -13,6 +13,7 @@
             <thead class="thead-dark">
                 <tr>
                     <th>ID</th>
+                    <th>TC Kimlik</th>
                     <th>Öğrenci Adı</th>
                     <th>Oda</th>
                     <th>Çıkış</th>
@@ -25,6 +26,7 @@
                 <?php foreach ($basvurular as $izin): ?>
                 <tr>
                     <td><?php echo $izin->id; ?></td>
+                    <td><?php echo $izin->tc_kimlik; ?></td>
                     <td><?php echo $izin->ogrenci_ad; ?></td>
                     <td><?php echo $izin->oda_no; ?></td>
                     <td><?php echo $izin->cikis_tarihi; ?></td>

@@ -18,7 +18,12 @@
         <div class="card p-4 bg-light">
             
             <form action="<?php echo base_url('index.php/ogrenci/kaydet'); ?>" method="post">
-                
+                 <div class="form-group">
+                    <label>TC Kimlik No:</label>
+                    <input type="text" name="tc_kimlik" class="form-control" maxlength="11" required 
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '');" 
+                    placeholder="11 haneli TC Numaranız">
+                </div> 
                 <div class="form-group">
                     <label>Ad Soyad:</label>
                     <input type="text" name="ad_soyad" class="form-control" required>
@@ -41,6 +46,7 @@
                     <label>Sebep:</label>
                     <textarea name="sebep" class="form-control" rows="3"></textarea>
                 </div>
+
                 <button type="submit" class="btn btn-primary btn-block mt-3">Başvuruyu Gönder</button>
             </form>
         </div>

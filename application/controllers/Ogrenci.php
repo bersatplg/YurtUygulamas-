@@ -16,6 +16,7 @@ class Ogrenci extends CI_Controller {
     public function kaydet() {
         // Formdan gelen verileri al
         $data = array(
+            'tc_kimlik'    => $this->input->post('tc_kimlik'),
             'ogrenci_ad'   => $this->input->post('ad_soyad'),
             'oda_no'       => $this->input->post('oda_no'),
             'cikis_tarihi' => $this->input->post('cikis'),
