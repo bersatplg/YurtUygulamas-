@@ -33,25 +33,30 @@
                     <td><?php echo $izin->donus_tarihi; ?></td>
                     <td><?php echo $izin->sebep; ?></td>
                     <td>
-                        <?php if($izin->durum == 'Onaylandı'): ?>
-                            <span class="badge badge-success" style="font-size: 1rem; padding: 8px;">Onaylandı</span>
-                        
-                        <?php elseif($izin->durum == 'Reddedildi'): ?>
-                            <span class="badge badge-danger" style="font-size: 1rem; padding: 8px;">Reddedildi</span>
-                        
-                        <?php else: ?>
-                            <div class="btn-group" role="group">
+                        <div style="display: flex; gap: 5px; align-items: center;">
+                            
+                            <?php if($izin->durum == 'Onaylandı'): ?>
+                                <span class="badge badge-success">Onaylandı</span>
+                            
+                            <?php elseif($izin->durum == 'Reddedildi'): ?>
+                                <span class="badge badge-danger">Reddedildi</span>
+                            
+                            <?php else: ?>
                                 <a href="<?php echo base_url('index.php/yonetim/durum_degistir/'.$izin->id.'/Onaylandı'); ?>" 
-                                   class="btn btn-success btn-sm">
-                                   ✓ Onayla
-                                </a>
+                                class="btn btn-success btn-sm">✓</a>
+                                
                                 <a href="<?php echo base_url('index.php/yonetim/durum_degistir/'.$izin->id.'/Reddedildi'); ?>" 
-                                   class="btn btn-danger btn-sm ml-1">
-                                   ✗ Reddet
-                                </a>
-                            </div>
-                        <?php endif; ?>
-                        </td>
+                                class="btn btn-warning btn-sm">✗</a>
+                            <?php endif; ?>
+
+                            <a href="<?php echo base_url('index.php/yonetim/sil/'.$izin->id); ?>" 
+                            class="btn btn-danger btn-sm ml-2"
+                            onclick="return confirm('Bu kaydı kalıcı olarak silmek istediğinize emin misiniz?');">
+                            Sil
+                            </a>
+                            
+                        </div>
+                    </td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
